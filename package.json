@@ -1,9 +1,13 @@
 {
   "name": "hush-browser",
   "productName": "Hush",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A quieter browser. Hush seals out ads, trackers, pop-ups, downloads and uploads so pages can't reach beyond themselves.",
   "license": "MIT",
+  "author": {
+    "name": "Vishal Maheshkumar",
+    "email": "262188742+vishalmaheshkumar@users.noreply.github.com"
+  },
   "main": "src/main.js",
   "keywords": [
     "browser",
@@ -25,7 +29,7 @@
   },
   "scripts": {
     "start": "electron .",
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/store.test.js test/url.test.js",
     "smoke": "node test/smoke.js",
     "dist": "electron-builder",
     "dist:mac": "electron-builder --mac",
@@ -59,11 +63,17 @@
       "target": [
         {
           "target": "dmg",
-          "arch": ["arm64", "x64"]
+          "arch": [
+            "arm64",
+            "x64"
+          ]
         },
         {
           "target": "zip",
-          "arch": ["arm64", "x64"]
+          "arch": [
+            "arm64",
+            "x64"
+          ]
         }
       ],
       "hardenedRuntime": false,
@@ -75,18 +85,25 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
     "linux": {
       "icon": "build/icon.png",
       "category": "Network",
-      "target": ["AppImage", "deb"]
+      "target": [
+        "AppImage",
+        "deb"
+      ]
     }
   }
 }
